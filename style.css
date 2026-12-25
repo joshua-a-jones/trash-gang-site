@@ -1,0 +1,15 @@
+@font-face { font-family: "Pixelify"; src: url("PixelifySans.ttf"); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #2a1a12; color: #fdf0d5; font: 1.05rem/1.6 system-ui, sans-serif; text-align: center; }
+main { max-width: 56rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+h1, h2, .soon { font-family: "Pixelify", system-ui, sans-serif; line-height: 1.2; }
+h2 { color: #ffd75e; margin-top: 3rem; }
+a { color: #ffd75e; }
+img { max-width: 100%; }
+.logo { width: 548px; image-rendering: pixelated; }
+.icon { width: 128px; border-radius: 28px; image-rendering: pixelated; }
+.soon { display: inline-block; padding: .5rem 1.25rem; border-radius: 2rem; background: #fdf0d5; color: #2a1a12; font-size: 1.25rem; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.shots img { border-radius: 1rem; }
+.text { max-width: 34rem; margin: 0 auto; text-align: left; }
+footer { margin-top: 3rem; font-size: .9rem; opacity: .8; }
