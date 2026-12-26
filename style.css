@@ -30,8 +30,7 @@ body { margin: 0; background: #9ff578 url(img/art/meadow.png) 0 0 / 780px 780px;
 .shots img { image-rendering: auto; }
 .hero { position: relative; height: 900px; padding-top: .9rem; background: url(img/art/pond.png) left 50% bottom -56px / 2100px 720px no-repeat, linear-gradient(#9ff578, #9ff578) bottom / 100% 60px no-repeat #bdfeeb; }
 .hero h1 { margin: .25rem 0; }
-.tag { line-height: 1.5; }
-.tag { display: table; margin: .25rem auto 1.1rem; padding: .7rem 1.2rem; background: #fdf0d5; border: 3px solid #3b2316; border-radius: 12px; max-width: calc(100% - 2rem); }
+.tag { position: relative; z-index: 1; margin: 0 auto 2.5rem; max-width: 36rem; font-size: 1.3rem; font-weight: 600; line-height: 1.6; color: #1f3d24; }
 .gang { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; display: flex; align-items: flex-end; }
 .gang .lead { margin-bottom: 12px; }
 .far { position: absolute; left: calc(50% + 24px); bottom: 180px; }
