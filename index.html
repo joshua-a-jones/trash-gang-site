@@ -9,28 +9,34 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <img class="icon" src="img/icon.png" alt="A crow in a purple hood aiming a slingshot as blocks explode behind it">
-  <h1><img class="logo" src="img/logo.png" alt="Trash Gang: Block Pop"></h1>
-  <p>Crows, raccoons, possums and bears popping blocks at their own pace.<br>No ads, no timers, no lives. Undo is free.</p>
-  <p class="soon">Coming soon to iPhone and iPad</p>
-
-  <div class="shots">
+<main class="home">
+  <header class="hero">
+    <img class="icon" src="img/icon.png" alt="A crow in a purple hood aiming a slingshot as blocks explode behind it">
+    <h1><img class="logo" src="img/logo.png" alt="Trash Gang: Block Pop"></h1>
+    <p class="tag">Crows, raccoons, possums and bears popping blocks at their own pace.<br>No ads, no timers, no lives. Undo is free.</p>
+    <p class="soon">Coming soon to iPhone and iPad</p>
+    <span class="spr bear-fl far bob" aria-hidden="true"></span>
+    <div class="gang"><span class="spr raccoon-sl " aria-hidden="true"></span><span class="spr crow-sl lead" aria-hidden="true"></span><span class="spr possum-sl flip" aria-hidden="true"></span></div>
+  </header>
+  <div class="bank" aria-hidden="true"></div>
+  <div class="river">
+    <span class="spr crow-fl float f1 bob" aria-hidden="true"></span><span class="spr raccoon-fl float f2 bob" aria-hidden="true"></span><span class="spr possum-fl float f3 bob" aria-hidden="true"></span><span class="spr bear-fl float f4 bob" aria-hidden="true"></span>
+    <i class="leaf l1 px"></i><i class="leaf l2 px"></i><i class="leaf l3 px"></i><i class="leaf l4 px"></i><i class="leaf l5 px"></i><i class="leaf l6 px"></i>
+    <div class="shots">
     <img src="img/title.jpg" alt="The title screen">
     <img src="img/level.jpg" alt="Popping a duck made of blocks">
     <img src="img/levels.jpg" alt="The level picker">
   </div>
-
-  <section class="text" id="support">
+    <section class="text" id="support">
     <h2>How to play</h2>
     <p>Tap a critter to send it down the river. It shoots the blocks that match its color. Plan the order, keep a waiting spot free and clear the whole picture.</p>
     <h2>Support</h2>
     <p><b>Stuck on a level?</b> Tap undo. It's free, and every level can be beaten without power-ups.</p>
     <p><b>Where is my progress?</b> It's saved on your device. Deleting the game removes it, unless you restore from your own backup.</p>
     <p><b>Found a bug or have a question?</b> Email <a href="mailto:trashgang@joshjones.dev">trashgang@joshjones.dev</a>.</p>
-  </section>
-
-  <footer><a href="privacy.html">Privacy policy</a></footer>
+    </section>
+  </div>
+  <div class="shore"><footer><a href="privacy.html">Privacy policy</a></footer></div>
 </main>
 </body>
 </html>

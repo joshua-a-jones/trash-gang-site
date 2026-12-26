@@ -1,15 +1,63 @@
 @font-face { font-family: "Pixelify"; src: url("PixelifySans.ttf"); }
 * { box-sizing: border-box; }
-body { margin: 0; background: #2a1a12; color: #fdf0d5; font: 1.05rem/1.6 system-ui, sans-serif; text-align: center; }
-main { max-width: 56rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-h1, h2, .soon { font-family: "Pixelify", system-ui, sans-serif; line-height: 1.2; }
-h2 { color: #ffd75e; margin-top: 3rem; }
-a { color: #ffd75e; }
 img { max-width: 100%; }
-.logo { width: 548px; image-rendering: pixelated; }
-.icon { width: 128px; border-radius: 28px; image-rendering: pixelated; }
-.soon { display: inline-block; padding: .5rem 1.25rem; border-radius: 2rem; background: #fdf0d5; color: #2a1a12; font-size: 1.25rem; }
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
-.shots img { border-radius: 1rem; }
-.text { max-width: 34rem; margin: 0 auto; text-align: left; }
-footer { margin-top: 3rem; font-size: .9rem; opacity: .8; }
+h1, h2, .soon, footer { font-family: "Pixelify", system-ui, sans-serif; line-height: 1.2; }
+h1 { margin: .5rem 0; line-height: 0; }
+h2 { color: #5b36a8; font-size: 1.7rem; margin: 1.6rem 0 .5rem; }
+.text h2:first-child { margin-top: 0; }
+a { color: #5b36a8; }
+.logo, .icon, .spr, .px { image-rendering: pixelated; }
+.logo { width: 548px; }
+.icon { width: 96px; border-radius: 22px; border: 3px solid #3b2316; }
+.soon { display: inline-block; margin: 0; padding: .55rem 1.3rem; background: #6a4bc4; color: #fff6e0; font-size: 1.3rem; border: 3px solid #2d1c57; box-shadow: 0 5px 0 #2d1c57; border-radius: 10px; }
+.text { max-width: 36rem; margin: 0 auto; padding: 1.75rem; text-align: left; background: #fdf0d5; color: #2a1a12; border: 4px solid #3b2316; border-radius: 14px; box-shadow: inset 0 0 0 4px #d9a86c, 0 8px 0 rgba(30,20,20,.35); }
+.shots img { width: 100%; border: 5px solid #fdf0d5; outline: 3px solid #3b2316; border-radius: 14px; display: block; }
+.spr { --s: 3; display: block; width: calc(64px * var(--s)); height: calc(64px * var(--s)); background-repeat: no-repeat; background-position: 0 0; background-size: auto 100%; }
+.spr[class*="-fl"] { width: calc(48px * var(--s)); height: calc(56px * var(--s)); }
+[class*="-sl"] { animation: blink 3.2s step-end infinite; }
+@keyframes blink { 0% { background-position-x: 0; } 92% { background-position-x: calc(-64px * var(--s)); } 100% { background-position-x: 0; } }
+.flip { transform: scaleX(-1); }
+.bob { animation: bob 2.4s steps(2, jump-none) infinite alternate; }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 6px; } }
+footer a { display: inline-block; background: #fdf0d5; padding: .35rem 1rem; border-radius: 8px; border: 3px solid #3b2316; }
+body > main.text { margin: 2rem auto; width: calc(100% - 2rem); }
+@media (prefers-reduced-motion: reduce) { .spr, .bob { animation: none !important; } }
+.crow-sl{background-image:url(img/art/crow_sling.png)}.crow-fl{background-image:url(img/art/crow_float.png)}.crow-st{background-image:url(img/art/crow_stand.png)}
+.raccoon-sl{background-image:url(img/art/raccoon_sling.png)}.raccoon-fl{background-image:url(img/art/raccoon_float.png)}.raccoon-st{background-image:url(img/art/raccoon_stand.png)}
+.possum-sl{background-image:url(img/art/possum_sling.png)}.possum-fl{background-image:url(img/art/possum_float.png)}.possum-st{background-image:url(img/art/possum_stand.png)}
+.bear-sl{background-image:url(img/art/bear_sling.png)}.bear-fl{background-image:url(img/art/bear_float.png)}.bear-st{background-image:url(img/art/bear_stand.png)}
+body { margin: 0; background: #4e9db5; color: #2a1a12; font: 1.05rem/1.6 system-ui, sans-serif; text-align: center; overflow-x: hidden; }
+.hero { position: relative; height: 880px; padding-top: 1.5rem; background: #59cfe3 url(img/art/pond.png) center bottom / 1600px 800px no-repeat; image-rendering: pixelated; }
+.hero > * { image-rendering: auto; }
+.hero .logo, .hero .icon, .hero .spr { image-rendering: pixelated; }
+.tag { display: table; margin: .25rem auto 1.1rem; padding: .7rem 1.2rem; background: rgba(253,240,213,.94); border: 3px solid #3b2316; border-radius: 12px; max-width: calc(100% - 2rem); }
+.gang { position: absolute; left: 50%; bottom: 34px; translate: -50% 0; display: flex; align-items: flex-end; gap: 36px; }
+.gang .lead { margin-bottom: 14px; }
+.far { position: absolute; --s: 2; left: calc(50% + 300px); bottom: 215px; }
+.bank { height: 105px; margin-top: -12px; position: relative; background: url(img/art/river_band.png) repeat-x 0 0 / 300px 192px; image-rendering: pixelated; }
+.river { position: relative; padding: 1.5rem 1.25rem 4rem; background: url(img/art/ripple.png) no-repeat -999px 0 #4e9db5; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; max-width: 54rem; margin: 0 auto 3rem; }
+.shots img:nth-child(1) { rotate: -2deg; } .shots img:nth-child(3) { rotate: 2deg; }
+.river .text { position: relative; }
+.float { position: absolute; --s: 3; }
+.f1 { left: calc(50% - 600px); top: 80px; } .f2 { left: calc(50% + 465px); top: 330px; }
+.f3 { left: calc(50% - 540px); top: 700px; } .f4 { left: calc(50% + 440px); top: 880px; }
+.leaf { position: absolute; width: 48px; height: 48px; background: url(img/art/leaves.png) 0 0 / 96px 48px; }
+.leaf:nth-of-type(even) { background-position-x: -48px; }
+.l1 { left: 7%; top: 430px; } .l2 { right: 6%; top: 120px; } .l3 { left: 15%; top: 1000px; } .l4 { right: 14%; top: 720px; } .l5 { left: 3%; top: 860px; } .l6 { right: 4%; top: 560px; }
+.shore { position: relative; padding: 150px 1rem 2.5rem; background: #9ecb87 url(img/art/river_band.png) repeat-x 0 -81px / 300px 192px; image-rendering: pixelated; }
+.shore::before, .shore::after { content: ""; position: absolute; bottom: 0; width: 300px; height: 285px; background: url(img/art/clump_a.png) left bottom / 300px 285px no-repeat; }
+.shore::before { left: 0; } .shore::after { right: 0; transform: scaleX(-1); }
+.shore footer { position: relative; z-index: 1; }
+@media (min-width: 1601px) { .hero { height: 1040px; background-size: 2400px 1200px; } }
+@media (max-width: 1240px) { .float { display: none; } }
+@media (max-width: 700px) {
+  .hero { background-size: 800px 400px; padding-top: 1rem; height: 690px; }
+  .leaf { display: none; }
+  .logo { width: 274px; }
+  .spr { --s: 2; }
+  .gang { gap: 0; bottom: 14px; }
+  .far { --s: 1; left: 68%; bottom: 150px; }
+  .shots { grid-template-columns: 1fr; max-width: 17rem; }
+  .shore::before, .shore::after { width: 150px; height: 142px; background-size: 150px 142px; }
+}
