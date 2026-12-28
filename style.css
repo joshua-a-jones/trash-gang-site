@@ -40,14 +40,13 @@ a { color: inherit; }
 @keyframes drift { 50% { translate: calc(24 * var(--px)) calc(-16 * var(--px)); } to { translate: calc(-20 * var(--px)) calc(10 * var(--px)); } }
 
 /* Navigation */
-.top { position: fixed; z-index: 10; inset: 14px var(--gutter) auto; max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 62px; padding: 0 12px 0 14px; border-radius: 99px; background: rgba(46, 30, 62, .88); box-shadow: 0 12px 30px -14px rgba(12, 10, 30, .7); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.top { position: fixed; z-index: 10; inset: 14px var(--gutter) auto; max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 62px; padding: 0 24px 0 14px; border-radius: 99px; background: rgba(46, 30, 62, .88); box-shadow: 0 12px 30px -14px rgba(12, 10, 30, .7); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .brand { display: flex; align-items: center; gap: .65rem; font-weight: 600; font-size: 1.25rem; text-decoration: none; }
 .brand img { border-radius: 50%; }
 .top nav { display: flex; gap: clamp(1.2rem, 2.6vw, 2.4rem); }
 .top nav a, .foot a { text-decoration: none; font-weight: 500; }
 .top nav a:hover, .foot a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .pill { display: inline-block; padding: .95rem 1.8rem; border-radius: 99px; background: var(--honey); color: var(--bark); font-weight: 600; font-size: 1.15rem; line-height: 1.2; text-shadow: none; }
-.pill.small { padding: .5rem 1.1rem; font-size: 1rem; }
 
 /* Hero */
 .hero { padding: 104px 20px 0; text-align: center; }
@@ -74,8 +73,7 @@ a { color: inherit; }
 .cards article { flex: 1; overflow: hidden; border-radius: 32px; background: var(--pine); box-shadow: 0 24px 50px -28px rgba(12, 10, 30, .8); }
 .cards img, .cards video { width: 100%; height: 290px; object-fit: cover; object-position: 50% 0; }
 .cards video { object-position: 50%; }
-.cards article > div { padding: 1.4rem 1.7rem 1.7rem; }
-.cards p { margin-top: .4rem; color: #d3e6d4; }
+.cards article > div { padding: 1.3rem 1.2rem 1.4rem; text-align: center; }
 
 /* The gang hangs around on the cards. Each picture stands on its bottom edge and has two poses. */
 .sitter { --size: 192px; position: relative; z-index: 1; display: block; flex: none; width: var(--size); height: var(--size); background-size: 200% 100%; image-rendering: pixelated; animation: blink 4.3s step-end infinite; pointer-events: none; }
@@ -91,11 +89,8 @@ main > .raccoon_can { left: calc(50% - min(620px - var(--gutter), 50% - var(--gu
 
 /* Places */
 .places { background: #241c44; padding: clamp(2.2rem, 5vw, 4rem); }
-.lead { max-width: 36rem; margin-top: .8rem; font-size: 1.2rem; color: #ddd2ee; }
-.places .wrap { padding: 0; }
-.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); margin-top: clamp(1.8rem, 3vw, 2.8rem); }
-figcaption { margin-top: 1.2rem; color: #ddd2ee; }
-figcaption b { display: block; color: var(--honey); font-size: 1.4rem; font-weight: 600; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); }
+figcaption { margin-top: 1.1rem; font-size: 1.4rem; font-weight: 600; color: var(--honey); text-align: center; }
 
 /* Support */
 .support { background: var(--plum); padding: clamp(2.2rem, 5vw, 4rem); }
@@ -111,7 +106,7 @@ details p { padding: 0 2.5rem 1.3rem 0; color: #e3d6ef; }
 
 /* One last look at the gang by lantern light */
 .last { min-height: 100vh; padding: clamp(5rem, 9vw, 7rem) 20px 0; text-align: center; }
-.last p { max-width: 34rem; margin: .9rem auto 1.6rem; font-size: 1.2rem; }
+.last .pill { margin-top: 1.5rem; }
 .foot { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding: 1.4rem var(--gutter); background: rgba(38, 26, 52, .82); font-size: 1rem; }
 .foot nav { display: flex; gap: 1.8rem; }
 
@@ -123,7 +118,7 @@ body:has(.page) { min-height: 100vh; display: flex; flex-direction: column; back
 
 @media (max-width: 999px) {
   .sitter { --size: 128px; }
-  .cards article > div { padding: 1.2rem 1.3rem 1.4rem; }
+  .cards article > div { padding: 1.1rem .8rem 1.2rem; }
   .cards img, .cards video { height: 240px; }
 }
 /* On tall screens the pond is wider than the page, so the gang drifts in toward the middle. */
@@ -138,9 +133,8 @@ body:has(.page) { min-height: 100vh; display: flex; flex-direction: column; back
   .pond .float.possum { left: calc(290 * var(--px)); top: calc(330 * var(--px)); }
 }
 @media (max-width: 760px) {
+  .top nav a:not(:last-child) { display: none; }
   body { font-size: 1.0625rem; }
-  .top nav a:not(:last-child), .pill.small { display: none; }
-  .hero { padding-top: 92px; }
   .pitch p { max-width: 16.5rem; font-size: 1.15rem; }
   .cards { grid-template-columns: 1fr; gap: 0; }
   main > .sitter { left: calc(100% - var(--gutter) - var(--size) - 24px); margin-top: 1.6rem; }
