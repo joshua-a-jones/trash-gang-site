@@ -17,3 +17,10 @@ drift();
 // Videos only play on screen.
 const watch = new IntersectionObserver(seen => seen.forEach(({ target, isIntersecting }) => isIntersecting && !still ? target.play().catch(() => {}) : target.pause()), { threshold: 0.15 });
 document.querySelectorAll("video").forEach(video => watch.observe(video));
+
+// The screenshots start with the middle one in view.
+const shots = document.querySelector(".shots");
+const middle = shots.querySelector(".middle");
+const center = () => { shots.scrollLeft = middle.offsetLeft - shots.offsetLeft + (middle.offsetWidth - shots.clientWidth) / 2; };
+addEventListener("load", center);
+addEventListener("resize", center);
