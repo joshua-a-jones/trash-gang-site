@@ -1,22 +1,29 @@
 @font-face { font-family: "Pixelify"; src: url("PixelifySans.ttf"); }
 * { box-sizing: border-box; }
-/* One pixel of the game's art. Whole numbers keep it sharp. */
-:root { --px: 1px; --wood: linear-gradient(rgba(20,10,5,.2), rgba(20,10,5,.2)); }
-@media (min-width: 640px) { :root { --px: 2px; } }
-body { margin: 0; background: var(--wood), #3a2a35 url(img/art/fence.png) 50% 0 / 128px; image-rendering: pixelated; color: #2a1a12; font: 1.05rem/1.6 system-ui, sans-serif; text-align: center; overflow-x: hidden; }
+/* One pixel of the pond's art, sized so the pond always covers the screen. */
+:root { --px: max(100vw / 528, 100lvh / 688); --down: 0; }
+body { margin: 0; background: #1d1838; image-rendering: pixelated; color: #2a1a12; font: 1.05rem/1.6 system-ui, sans-serif; text-align: center; overflow-x: hidden; }
 img { max-width: 100%; }
 h1, h2, .soon, .tag, footer { font-family: "Pixelify", system-ui, sans-serif; line-height: 1.2; }
 h2 { color: #5b36a8; font-size: 1.7rem; margin: 1.6rem 0 .5rem; }
 .text h2:first-child { margin-top: 0; }
 a { color: #5b36a8; }
 
-/* The title screen: everything is placed in art pixels, as in config/title.tres. */
-.hero { max-width: calc(528 * var(--px)); margin: 0 auto; overflow: hidden; border-bottom: 8px solid #281a14; }
-@media (min-width: 1140px) { .hero { box-sizing: content-box; margin-top: 2.5rem; border: 12px solid #f3e6cb; outline: 4px solid #281a14; box-shadow: 0 14px 0 4px rgba(20,10,5,.35); } }
-.pond { position: relative; width: calc(528 * var(--px)); height: calc(644 * var(--px)); margin-left: calc(50% - 264 * var(--px)); background: url(img/art/pond.png) 0 0 / 100% auto; }
-.pond h1 { position: absolute; left: calc(127 * var(--px)); top: calc(36 * var(--px)); margin: 0; line-height: 0; }
-.logo { width: calc(274 * var(--px)); max-width: none; }
-.soon { position: absolute; left: 50%; top: calc(156 * var(--px)); translate: -50% 0; white-space: nowrap; margin: 0; padding: .55rem 1.3rem; background: #6a4bc4; color: #fff6e0; font-size: 1.3rem; border: 3px solid #2d1c57; box-shadow: 0 5px 0 #2d1c57; border-radius: 10px; }
+/* The title screen's pond stays behind the page. Its parts are placed in art pixels, as in config/title.tres. */
+.scene { position: fixed; inset: 0 0 auto; height: 100lvh; overflow: hidden; z-index: -1; }
+.pond { --start: max(0px, 452 * var(--px) - 100lvh); --night: clamp(0, (var(--down) - .12) * 2.6, 1); position: absolute; left: 50%; top: 0; width: calc(528 * var(--px)); height: calc(688 * var(--px)); margin-left: calc(-264 * var(--px)); background: url(img/art/pond.png) 0 0 / 100% 100%; transform: translateY(calc(-1 * var(--start) - var(--down) * (688 * var(--px) - 100lvh - var(--start)))); }
+.night { position: absolute; inset: 0; background: url(img/art/pond_night.png) 0 0 / 100% 100%; opacity: var(--night); }
+.day { opacity: calc(1 - var(--night)); } .dark { opacity: var(--night); }
+/* The gang heads in before the screenshots come up over them. */
+.crew { opacity: clamp(0, 1.25 - var(--down) * 7, 1); }
+.fly { position: absolute; left: calc(var(--x) * var(--px)); top: calc(var(--y) * var(--px)); width: calc(16 * var(--px)); height: calc(16 * var(--px)); background: url(img/art/firefly.png) 0 0 / 100% 100%; animation: glow 2.3s ease-in-out infinite alternate, drift 9s ease-in-out infinite alternate; }
+.fly:nth-child(even) { animation-delay: -1.2s, -5s; }
+@keyframes glow { from { opacity: .15; } }
+.hero { height: 100svh; padding-top: clamp(1.25rem, 5svh, 4rem); }
+.hero h1 { margin: 0 0 1rem; line-height: 0; }
+.logo { width: min(548px, 86vw); max-width: none; }
+.soon, .tag { background: #6a4bc4; color: #fff6e0; border: 3px solid #2d1c57; box-shadow: 0 5px 0 #2d1c57; border-radius: 10px; }
+.soon { display: inline-block; margin: 0; padding: .55rem 1.3rem; font-size: 1.3rem; }
 .float, .flit, .frog { position: absolute; display: block; }
 .float { background-size: 200% 100%; animation: bob 4.6s ease-in-out infinite alternate, blink 3.7s step-end infinite; }
 .float.crow { left: calc(80 * var(--px)); top: calc(272 * var(--px)); width: calc(164 * var(--px)); height: calc(156 * var(--px)); background-image: url(img/art/crow_float.png); }
@@ -32,10 +39,9 @@ a { color: #5b36a8; }
 @keyframes flap { from { background-position-x: 0; } to { background-position-x: 100%; } }
 @keyframes drift { 50% { translate: calc(24 * var(--px)) calc(-16 * var(--px)); } to { translate: calc(-20 * var(--px)) calc(10 * var(--px)); } }
 
-/* The level picker's wall, with the screenshots pinned up. */
-.fence { padding: 0 1.25rem 2.5rem; overflow-x: clip; background: url(img/art/garland.png) 50% 0 / 470px 96px repeat-x; }
-@media (min-width: 1140px) { .fence { margin-top: 3.5rem; } }
-.tag { margin: 0 auto; padding: 7.5rem 0 3rem; text-wrap: balance; max-width: 48rem; font-size: 1.6rem; line-height: 1.5; color: #fff4dc; text-shadow: 0 3px 0 #281a14; }
+/* The screenshots, pinned to a line over the pond. */
+.over { padding: 3rem 1.25rem 2.5rem; overflow-x: clip; }
+.tag { width: fit-content; margin: 0 auto 4rem; padding: 1rem 1.6rem; max-width: 31rem; font-size: 1.5rem; line-height: 1.5; text-wrap: balance; }
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 72rem; margin: 0 auto; }
 figure { position: relative; margin: 0; }
 figure::before { content: ""; position: absolute; top: 14px; left: -100vw; right: -100vw; height: 7px; background: #c4a06e; border: 2px solid #281a14; }
@@ -49,14 +55,15 @@ figure:nth-child(odd) img { rotate: -1.5deg; } figure:nth-child(even) img { rota
 .text { max-width: 36rem; margin: 0 auto; padding: 1.75rem; text-align: left; background: #f3e6cb; border: 3px solid #281a14; box-shadow: 0 10px 0 rgba(20,10,5,.35); }
 body > main.text { margin: 2rem auto; width: calc(100% - 2rem); }
 footer { margin-top: 2.5rem; }
-.home footer a { color: #fff4dc; font-size: 1.2rem; }
+.home footer a { display: inline-block; padding: .4rem 1rem; background: #1d1838; border-radius: 8px; color: #fff4dc; }
+/* The privacy page */
+body:has(> main.text) { background: #1d1838 url(img/art/pond_night.png) 50% 50% / cover fixed; }
 
 @media (max-width: 700px) {
   .soon { font-size: 1.15rem; }
-  .tag { font-size: 1.3rem; padding: 6.5rem 0 2.5rem; }
-  .fence { background-size: 235px 48px; }
+  .tag { font-size: 1.2rem; margin-bottom: 3rem; }
   .shots { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
   .shots img { border-width: 5px; }
   .stand { width: 64px; height: 64px; }
 }
-@media (prefers-reduced-motion: reduce) { .float, .flit { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .float, .flit, .fly { animation: none; } }
