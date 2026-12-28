@@ -1,29 +1,22 @@
 @font-face { font-family: "Pixelify"; src: url("PixelifySans.ttf"); }
 * { box-sizing: border-box; }
 /* One pixel of the pond's art, sized so the pond always covers the screen. */
-:root { --px: max(100vw / 528, 100lvh / 688); --down: 0; }
+:root { --px: max(100vw / 528, 100lvh / 688); --down: 0; --read: 0; }
 body { margin: 0; background: #1d1838; image-rendering: pixelated; color: #2a1a12; font: 1.05rem/1.6 system-ui, sans-serif; text-align: center; overflow-x: hidden; }
 img { max-width: 100%; }
 h1, h2, .soon, .tag, footer { font-family: "Pixelify", system-ui, sans-serif; line-height: 1.2; }
 h2 { color: #5b36a8; font-size: 1.7rem; margin: 1.6rem 0 .5rem; }
-.text h2:first-child { margin-top: 0; }
 a { color: #5b36a8; }
 
 /* The title screen's pond stays behind the page. Its parts are placed in art pixels, as in config/title.tres. */
 .scene { position: fixed; inset: 0 0 auto; height: 100lvh; overflow: hidden; z-index: -1; }
-.pond { --start: max(0px, 452 * var(--px) - 100lvh); --night: clamp(0, (var(--down) - .12) * 2.6, 1); position: absolute; left: 50%; top: 0; width: calc(528 * var(--px)); height: calc(688 * var(--px)); margin-left: calc(-264 * var(--px)); background: url(img/art/pond.png) 0 0 / 100% 100%; transform: translateY(calc(-1 * var(--start) - var(--down) * (688 * var(--px) - 100lvh - var(--start)))); }
+.pond { --start: max(0px, 452 * var(--px) - 100lvh); --night: clamp(0, (var(--down) - .12) * 2.6, 1); position: absolute; left: 50%; top: 0; width: calc(528 * var(--px)); height: calc(688 * var(--px)); margin-left: calc(-264 * var(--px)); background: url(img/art/pond.png) 0 0 / 100% 100%; transform: translateY(calc(-1 * var(--start) - var(--down) * min(56 * var(--px), 688 * var(--px) - 100lvh - var(--start)))); }
+.dim { position: absolute; inset: 0; background: #0f0b24; opacity: calc(var(--read) * .78); }
 .night { position: absolute; inset: 0; background: url(img/art/pond_night.png) 0 0 / 100% 100%; opacity: var(--night); }
 .day { opacity: calc(1 - var(--night)); } .dark { opacity: var(--night); }
-/* The gang heads in before the screenshots come up over them. */
-.crew { opacity: clamp(0, 1.25 - var(--down) * 7, 1); }
 .fly { position: absolute; left: calc(var(--x) * var(--px)); top: calc(var(--y) * var(--px)); width: calc(16 * var(--px)); height: calc(16 * var(--px)); background: url(img/art/firefly.png) 0 0 / 100% 100%; animation: glow 2.3s ease-in-out infinite alternate, drift 9s ease-in-out infinite alternate; }
 .fly:nth-child(even) { animation-delay: -1.2s, -5s; }
 @keyframes glow { from { opacity: .15; } }
-.hero { height: 100svh; padding-top: clamp(1.25rem, 5svh, 4rem); }
-.hero h1 { margin: 0 0 1rem; line-height: 0; }
-.logo { width: min(548px, 86vw); max-width: none; }
-.soon, .tag { background: #6a4bc4; color: #fff6e0; border: 3px solid #2d1c57; box-shadow: 0 5px 0 #2d1c57; border-radius: 10px; }
-.soon { display: inline-block; margin: 0; padding: .55rem 1.3rem; font-size: 1.3rem; }
 .float, .flit, .frog { position: absolute; display: block; }
 .float { background-size: 200% 100%; animation: bob 4.6s ease-in-out infinite alternate, blink 3.7s step-end infinite; }
 .float.crow { left: calc(80 * var(--px)); top: calc(272 * var(--px)); width: calc(164 * var(--px)); height: calc(156 * var(--px)); background-image: url(img/art/crow_float.png); }
@@ -33,37 +26,75 @@ a { color: #5b36a8; }
 @keyframes blink { 0% { background-position-x: 0; } 95% { background-position-x: 100%; } 100% { background-position-x: 0; } }
 .frog { left: calc(114 * var(--px)); top: calc(546 * var(--px)); width: calc(48 * var(--px)); }
 .flit { width: calc(16 * var(--px)); height: calc(16 * var(--px)); background-size: 200% 100%; animation: flap .36s steps(2, jump-none) infinite, drift 11s ease-in-out infinite alternate; }
-.flit.purple { left: calc(122 * var(--px)); top: calc(214 * var(--px)); background-image: url(img/art/butterfly_purple.png); }
+.flit.purple { left: calc(372 * var(--px)); top: calc(214 * var(--px)); background-image: url(img/art/butterfly_purple.png); }
 .flit.orange { left: calc(404 * var(--px)); top: calc(232 * var(--px)); background-image: url(img/art/butterfly_orange.png); animation-delay: -.1s, -4s; }
 .flit.yellow { left: calc(150 * var(--px)); top: calc(468 * var(--px)); background-image: url(img/art/butterfly_yellow.png); animation-delay: -.2s, -8s; }
 @keyframes flap { from { background-position-x: 0; } to { background-position-x: 100%; } }
 @keyframes drift { 50% { translate: calc(24 * var(--px)) calc(-16 * var(--px)); } to { translate: calc(-20 * var(--px)) calc(10 * var(--px)); } }
 
-/* The screenshots, pinned to a line over the pond. */
-.over { padding: 3rem 1.25rem 2.5rem; overflow-x: clip; }
-.tag { width: fit-content; margin: 0 auto 4rem; padding: 1rem 1.6rem; max-width: 31rem; font-size: 1.5rem; line-height: 1.5; text-wrap: balance; }
-.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 72rem; margin: 0 auto; }
-figure { position: relative; margin: 0; }
-figure::before { content: ""; position: absolute; top: 14px; left: -100vw; right: -100vw; height: 7px; background: #c4a06e; border: 2px solid #281a14; }
-figure::after { content: ""; position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 48px; height: 64px; background: url(img/art/pin.png) 0 0 / 100% 100%; }
-.shots img { position: relative; display: block; width: 100%; height: auto; margin-top: 42px; border: 8px solid #f3e6cb; outline: 3px solid #281a14; box-shadow: 0 10px 0 rgba(20,10,5,.35); image-rendering: auto; }
-figure:nth-child(odd) img { rotate: -1.5deg; } figure:nth-child(even) img { rotate: 1.5deg; }
-.gang { display: flex; justify-content: center; margin-top: 4.5rem; }
-.stand { display: block; width: 128px; height: 128px; background-size: 100% 100%; }
-.crow-st { background-image: url(img/art/crow_stand.png); } .raccoon-st { background-image: url(img/art/raccoon_stand.png); }
-.possum-st { background-image: url(img/art/possum_stand.png); } .bear-st { background-image: url(img/art/bear_stand.png); }
-.text { max-width: 36rem; margin: 0 auto; padding: 1.75rem; text-align: left; background: #f3e6cb; border: 3px solid #281a14; box-shadow: 0 10px 0 rgba(20,10,5,.35); }
-body > main.text { margin: 2rem auto; width: calc(100% - 2rem); }
-footer { margin-top: 2.5rem; }
-.home footer a { display: inline-block; padding: .4rem 1rem; background: #1d1838; border-radius: 8px; color: #fff4dc; }
+/* The words sit straight on the picture, with the game's dark pixel outline. */
+.hero, .help, .home footer { color: #fff4dc; --edge: #2d1c57; }
+.words, .help h2, .help h3, .help .three:not(.small) p { font-family: "Pixelify", system-ui, sans-serif; text-shadow: 3px 0 var(--edge), -3px 0 var(--edge), 0 3px var(--edge), 0 -3px var(--edge), 2px 2px var(--edge), -2px 2px var(--edge), 2px -2px var(--edge), -2px -2px var(--edge), 0 5px var(--edge); }
+.hero { position: relative; }
+.words p { margin: 1rem 0 0; font-size: 1.6rem; line-height: 1.4; }
+.words h1 { margin: 0; line-height: 0; }
+.words .soon { font-size: 1.25rem; color: #ffd98a; }
+.logo { width: min(548px, 86vw, 46svh); max-width: none; }
+.phone { padding: 10px; background: #17131f; border: 3px solid #3d3550; border-radius: 40px; box-shadow: 0 12px 0 rgba(15,11,36,.35); }
+.phone video { display: block; width: 100%; height: auto; border-radius: 28px; image-rendering: auto; }
+/* Side by side when it's wide: the gang floats over to make room for the phone. */
+@media (min-width: 1001px) {
+  .hero { height: 100svh; min-height: 640px; }
+  .words { position: absolute; left: 7vw; top: 4.5svh; }
+  .words p { font-size: min(1.6rem, 2.9svh); margin-top: 1.6svh; }
+  .words .soon { font-size: min(1.25rem, 2.6svh); }
+  .phone { position: absolute; right: 8vw; top: 50%; translate: 0 -50%; rotate: 2deg; width: calc(min(84svh, 900px) * .4615); }
+  .float { margin-left: calc(var(--aside) * var(--px)); }
+  .crow { --aside: -45; } .raccoon { --aside: -25; } .possum { --aside: -75; }
+}
+/* Stacked when it's narrow: the phone comes up right under the gang. */
+@media (max-width: 1000px) {
+  .hero { padding: 1.4rem 0 0; }
+  .words { height: calc(446 * var(--px) - max(0px, 452 * var(--px) - 100lvh) - 1.4rem); }
+  .words p { font-size: clamp(1.1rem, 3.2vw, 1.6rem); margin-top: .7rem; }
+  .words p { text-shadow: 2px 0 var(--edge), -2px 0 var(--edge), 0 2px var(--edge), 0 -2px var(--edge), 1px 1px var(--edge), -1px 1px var(--edge), 1px -1px var(--edge), -1px -1px var(--edge), 0 3px var(--edge); }
+  .phone { width: min(64vw, 340px); margin: 0 auto; }
+}
+
+/* The screenshots, pinned to sagging ropes. On a phone each rope swipes sideways. */
+.line { position: relative; display: flex; justify-content: safe center; gap: clamp(1.25rem, 3vw, 3rem); margin-top: 5rem; padding: 0 1.5rem 3.5rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; --tall: min(34rem, 44vw); }
+.line::-webkit-scrollbar { display: none; }
+.line canvas { position: absolute; left: 0; top: 14px; image-rendering: pixelated; pointer-events: none; }
+figure { position: relative; flex: none; margin: var(--drop, 0px) 0 0; rotate: var(--lean, 0rad); transform-origin: 50% 20px; }
+figure::after { content: ""; position: absolute; top: -6px; left: 50%; translate: -50% 0; width: 48px; height: 64px; background: url(img/art/pin.png) 0 0 / 100% 100%; }
+figure img { display: block; height: var(--tall); width: auto; max-width: none; margin-top: 44px; border: 8px solid #f3e6cb; outline: 3px solid #281a14; box-shadow: 0 10px 0 rgba(15,11,36,.4); image-rendering: auto; }
+
+.help { padding: 7rem 1.5rem 0; }
+.help h2 { color: inherit; font-size: 2.2rem; margin: 0 0 2rem; }
+.help .three + h2 { margin-top: 5rem; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; max-width: 66rem; margin: 0 auto; }
+.three > div { display: flex; flex-direction: column; align-items: center; }
+.three img, .three i { height: 128px; width: auto; object-fit: contain; }
+.three i { width: 128px; background-size: 100% 100%; }
+.three img[src*=stump] { height: 96px; margin-top: 32px; }
+.three p { margin: 1rem 0 0; font-size: 1.35rem; line-height: 1.4; text-wrap: balance; }
+.help h3 { margin: 0; font-size: 1.3rem; font-weight: 400; line-height: 1.3; color: #ffd98a; }
+.small p { font-size: 1.05rem; line-height: 1.6; margin-top: .6rem; text-wrap: pretty; }
+.help a, .home footer a { color: inherit; }
+.crow-st { background-image: url(img/art/crow_stand.png); }
+/* Room at the end for one last look at the gang by lantern light. */
+.home footer { display: flex; align-items: flex-end; justify-content: center; height: 110svh; padding-bottom: 1.5rem; }
+.home footer a { padding: .4rem 1rem; background: #1d1838; border-radius: 8px; }
+
 /* The privacy page */
-body:has(> main.text) { background: #1d1838 url(img/art/pond_night.png) 50% 50% / cover fixed; }
+body:has(> .text) { min-height: 100vh; background: linear-gradient(rgba(15,11,36,.78), rgba(15,11,36,.78)), #1d1838 url(img/art/pond_night.png) 50% 50% / cover fixed; }
+.text { max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: left; color: #fff4dc; }
+.text h1 { font-size: 2.2rem; }
+.text a { color: #ffd98a; }
 
 @media (max-width: 700px) {
-  .soon { font-size: 1.15rem; }
-  .tag { font-size: 1.2rem; margin-bottom: 3rem; }
-  .shots { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
-  .shots img { border-width: 5px; }
-  .stand { width: 64px; height: 64px; }
+  .line { --tall: 25rem; justify-content: flex-start; margin-top: 3.5rem; }
+  .three { grid-template-columns: 1fr; gap: 2.2rem; }
+  .help { padding-top: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .float, .flit, .fly { animation: none; } }
