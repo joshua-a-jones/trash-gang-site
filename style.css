@@ -42,8 +42,8 @@ a { color: inherit; }
 .pill { display: inline-block; padding: .95rem 1.8rem; border-radius: 99px; background: var(--honey); color: var(--bark); font-weight: 600; font-size: 1.15rem; line-height: 1.2; text-shadow: none; }
 
 /* Hero */
-.hero { padding: clamp(36px, 5vw, 60px) 20px 0; text-align: center; }
-.pitch h1 img { width: clamp(280px, 30vw, 411px); margin: 0 auto; image-rendering: pixelated; }
+.hero { padding: clamp(20px, 2.5vw, 32px) 20px 0; text-align: center; }
+.pitch h1 img { width: clamp(230px, 22vw, 300px); margin: 0 auto; }
 .pitch p { max-width: 30rem; margin: 1rem auto 1.4rem; font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 600; line-height: 1.35; text-wrap: balance; color: #0c2a27; }
 .stage { position: relative; margin-top: 2.2rem; }
 .stage .float { display: none; position: absolute; image-rendering: pixelated; }
