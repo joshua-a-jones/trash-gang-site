@@ -20,7 +20,19 @@ document.querySelectorAll("video").forEach(video => watch.observe(video));
 
 // The screenshots start with the middle one in view.
 const shots = document.querySelector(".shots");
-const middle = shots.querySelector(".middle");
-const center = () => { shots.scrollLeft = middle.offsetLeft - shots.offsetLeft + (middle.offsetWidth - shots.clientWidth) / 2; };
-addEventListener("load", center);
-addEventListener("resize", center);
+if (shots) {
+  const middle = shots.querySelector(".middle");
+  const center = () => { shots.scrollLeft = middle.offsetLeft - shots.offsetLeft + (middle.offsetWidth - shots.clientWidth) / 2; };
+  addEventListener("load", center);
+  addEventListener("resize", center);
+}
+
+// The gang cheers when you point at them or tap them, and now and then on their own.
+const gang = [...document.querySelectorAll(".gang i")];
+function cheer(critter) {
+  critter.classList.add("cheer");
+  clearTimeout(critter.rest);
+  critter.rest = setTimeout(() => critter.classList.remove("cheer"), 1100);
+}
+gang.forEach(critter => ["pointerenter", "click"].forEach(when => critter.addEventListener(when, () => cheer(critter))));
+if (gang.length && !still) setInterval(() => cheer(gang[Math.floor(Math.random() * gang.length)]), 2200);
